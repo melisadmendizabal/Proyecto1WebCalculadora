@@ -13,22 +13,27 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  margin: 0;
+}
+
 .backCalc {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: top;
-  height: 400px;
   width: 320px;
-
 }
 
 .background {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 710px;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh; /* Alto visible real en teléfonos */
   width: 100%;
+  padding: 16px 0;
   background-color: #7f6b98e5;
 
   background-image: 
@@ -38,6 +43,19 @@
   background-position: 0 0, 10px 10px;
   background-repeat: repeat;  /* Repite el patrón en todo el fondo */
 
+}
+
+/* Pantallas pequeñas: reduce toda la calculadora sin deformarla */
+@media (max-width: 340px), (max-height: 710px) {
+  .backCalc {
+    zoom: 0.9;
+  }
+}
+
+@media (max-height: 640px) {
+  .backCalc {
+    zoom: 0.75;
+  }
 }
 
 

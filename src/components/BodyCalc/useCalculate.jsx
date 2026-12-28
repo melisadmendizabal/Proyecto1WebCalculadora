@@ -13,7 +13,6 @@ export function useCalculate() {
     const listNums = [ '1','2','3','4','5','6','7','8','9','0','.']
 
     const handleButtonPress = () => {
-        console.log('Botttton')
         setButtonPressed(true)
         setTimeout(() => {
             setButtonPressed(false)
@@ -42,7 +41,6 @@ export function useCalculate() {
                 return 'ERROR'
             } else {
                 const newNumber = resultDecimal.toFixed(9 - long)
-                console.log('newNumber: ', newNumber)
                 return newNumber
             }
         }
@@ -71,6 +69,9 @@ export function useCalculate() {
                 result = b
         }
 
+        // Dividir entre cero da Infinity o NaN
+        if (!Number.isFinite(result)) return 'ERROR'
+
         if (result.toString().length > 9) {
             if (result.toString().includes('.')) {
                 return decimalControl(result)
@@ -94,8 +95,10 @@ export function useCalculate() {
         }
         
          
-        console.log(value.toString().length)
-        if (listNums.includes(input) && value.length< 9) {
+        // Pantalla llena: ignora más dígitos, salvo que empiece un número nuevo
+        if (listNums.includes(input) && !limpiar && value.length >= 9) return
+
+        if (listNums.includes(input)) {
 
             if (listOper.includes(input)) {
                 if (limpiar) {
@@ -113,6 +116,7 @@ export function useCalculate() {
             if (limpiar ===true) {
                 setValue(input)
                 setLimpiar(false)
+                setDecimal(input === '.') // Número nuevo: olvida el punto del anterior
 
             } else {
 
@@ -132,7 +136,7 @@ export function useCalculate() {
             }
 
         } else if (input === '+/-'){
-            if (value === '') return
+            if (Number.isNaN(parseFloat(value))) return
 
             const flipped = (-parseFloat(value)).toString()
 
@@ -143,10 +147,13 @@ export function useCalculate() {
             }
 
             setValue(flipped)
+            setDecimal(flipped.includes('.'))
+
+            // Si se está escribiendo el segundo número, conserva la operación pendiente
+            if (!limpiar && preNumbers !== '' && signo !== '') return
+
             setPreNumbers('')
             setSigno('')
-
-            setLimpiar(true)
                 
         
 
@@ -179,7 +186,6 @@ export function useCalculate() {
                 if (result === "ERROR") {
                     setValue(result)
                 } else {
-                    console.log('aaaaa')
                     setPreNumbers(result)
                     setValue(result.toString())
                 }
@@ -196,6 +202,7 @@ export function useCalculate() {
        
         } else {
             // Si presionan "=" para ejecutar la operación
+            if (value === '') return
             const a = parseFloat(preNumbers)
             const b = parseFloat(value)
 

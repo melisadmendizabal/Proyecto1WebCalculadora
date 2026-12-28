@@ -7,6 +7,7 @@
     font-size: 25px;
     border: 0px solid ;
     cursor: pointer;
+    touch-action: manipulation; /* Evita el zoom por doble toque */
     display: flex;
     align-content: center;
     justify-content: center;
@@ -25,9 +26,11 @@
 }
 
 /* Efecto al pasar el mouse */
-.button-pink:hover {
-  background-color: #fdcde5;
-  transform: scale(1.09); /* agranda un poco */
+@media (hover: hover) {
+  .button-pink:hover {
+    background-color: #fdcde5;
+    transform: scale(1.09); /* agranda un poco */
+  }
 }
 
 .button-pink:active {
@@ -42,10 +45,12 @@
     color: #9f89b7;
 }
 
-.button-white:hover {
-  background-color: #f5eff9;
-  transform: scale(1.09); /* agranda un poco */
-  color: #9a8aac;
+@media (hover: hover) {
+  .button-white:hover {
+    background-color: #f5eff9;
+    transform: scale(1.09); /* agranda un poco */
+    color: #9a8aac;
+  }
 }
 
 /* Efecto al presionar */

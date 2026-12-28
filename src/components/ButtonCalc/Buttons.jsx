@@ -10,9 +10,9 @@ import './buttons.css'
                 if (operadores.includes(simbolo) ) {
                     return ( <ButtonCalc key= {index} size = 'simple' background = 'pink' text = {simbolo} 
                      onClick = {() => {setButtonsValues(simbolo); onButtonsPress() }}></ButtonCalc> )
-                } else if (simbolo === '0') { return ( <div  className = 'full-row'><ButtonCalc size = 'long' 
+                } else if (simbolo === '0') { return ( <div key={index} className='full-row'><ButtonCalc size = 'long' 
                     background = 'white' text = '0' 
-                    onClick = {() => setButtonsValues(simbolo)}></ButtonCalc></div> )
+                    onClick = {() => {setButtonsValues(simbolo); onButtonsPress()}}></ButtonCalc></div> )
                 } else { return ( <ButtonCalc key= {index} size = 'simple' background = 'white' text = {simbolo} 
                     onClick = {() => {setButtonsValues(simbolo); onButtonsPress()}}></ButtonCalc> )}
             })}

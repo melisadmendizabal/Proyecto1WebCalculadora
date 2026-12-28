@@ -4,6 +4,7 @@ import parserBabel from "@babel/eslint-parser"
 import { defineConfig } from "eslint/config"
 
 export default defineConfig([
+  { ignores: ["dist"] },
   {
     files: ["**/*.{js,jsx}"],
 
