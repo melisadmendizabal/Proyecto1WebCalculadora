@@ -4,7 +4,7 @@ Calculadora web hecha con React y Vite, con un personaje dibujado en CSS que rea
 
 **Demo en vivo:** _https://proyecto1-web-calculadora.vercel.app/_
 
-![Calculadora](docs/captura.png)
+![Calculadora](docs/demo.gif)
 
 ## Funcionalidades
 
